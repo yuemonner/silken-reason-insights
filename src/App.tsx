@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import LabHome from "./pages/LabHome";
+import Home from "./pages/Home";
 import Landing from "./pages/Landing";
 import VeyraFieldCase from "./pages/VeyraFieldCase";
 import VeyraTechnology from "./pages/VeyraTechnology";
@@ -36,7 +36,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <Routes>
-          <Route path="/" element={<LabHome />} />
+          <Route path="/" element={<Home />} />
           <Route path="/veyra" element={<Landing />} />
           <Route path="/veyra/evaluation" element={<Navigate to="/veyra" replace />} />
           <Route path="/veyra/field-case" element={<VeyraFieldCase />} />
