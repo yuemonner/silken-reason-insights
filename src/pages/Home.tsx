@@ -57,7 +57,6 @@ const STEPS: { k: StepKey; label: string; log: string }[] = [
   { k: "rec", label: "Verify recovery conditions", log: "Recalibration restores agreement between voltage and charge. Cause verified: state-of-charge estimation drift." },
 ];
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 const Label = ({ children }: { children: React.ReactNode }) => (
   <p style={{ flex: "0 1 240px", margin: "10px 0 0", font: `400 13px/1.7 ${mono}`, color: C.brassDeep }}>{children}</p>
@@ -214,13 +213,9 @@ const LINKEDIN = "https://www.linkedin.com/company/145546297/";
 const EMAIL = "hello@silkenreason.com";
 
 const Home = () => {
-  const [t, setT] = useState(0);
   useEffect(() => {
     document.title = "Silken Reason | Physical Experience Infrastructure";
-    const iv = window.setInterval(() => setT((x) => x + 1), 1000);
-    return () => window.clearInterval(iv);
   }, []);
-  const clock = `live trace  t+${pad(Math.floor(t / 3600))}:${pad(Math.floor(t / 60) % 60)}:${pad(t % 60)}`;
 
   return (
     <div className="sr-home" style={{ fontFamily: "Inter, Arial, sans-serif", color: C.ink, background: C.paper, minHeight: "100vh" }}>
@@ -254,29 +249,8 @@ const Home = () => {
           </nav>
         </div>
 
-        <svg className="sr-hero-svg" viewBox="0 0 1440 420" width="100%" height="420" preserveAspectRatio="none" role="img" aria-label="A battery trace: reported charge falls about 40 points in minutes while measured discharge stays almost flat" style={{ display: "block" }}>
-          <g stroke="#163D31" strokeWidth="1">
-            <line x1="0" y1="70" x2="1440" y2="70" />
-            <line x1="0" y1="170" x2="1440" y2="170" />
-            <line x1="0" y1="270" x2="1440" y2="270" />
-            <line x1="0" y1="370" x2="1440" y2="370" />
-          </g>
-          <polyline className="sr-flowin" points="0,96 1440,128" fill="none" stroke={C.sage} strokeWidth="2" />
-          <polyline className="sr-trace" points="0,82 420,88 610,92 668,300 760,312 1440,322" fill="none" stroke={C.brass} strokeWidth="3" />
-          <g className="sr-pin" fontFamily={mono} fontSize="14">
-            <line x1="668" y1="92" x2="668" y2="300" stroke={C.brass} strokeDasharray="3 5" />
-            <circle cx="668" cy="300" r="5" fill={C.brass} />
-            <circle className="sr-pulse" cx="668" cy="300" r="5" fill="none" stroke={C.brass} strokeWidth="1.5" />
-            <text x="684" y="210" fill={C.brass}>reported charge −40 pts</text>
-            <text x="1080" y="118" fill={C.fog}>measured discharge, nearly flat</text>
-          </g>
-          <g className="sr-scan">
-            <line x1="0" y1="40" x2="0" y2="400" stroke={C.brass} strokeOpacity=".55" strokeWidth="1" />
-          </g>
-          <text x="1416" y="40" textAnchor="end" fontFamily={mono} fontSize="13" fill={C.fog}>{clock}</text>
-        </svg>
 
-        <div className="sr-w" style={{ paddingTop: 40, paddingBottom: 96, display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-end", justifyContent: "space-between" }}>
+        <div className="sr-w" style={{ paddingTop: 120, paddingBottom: 140, display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-end", justifyContent: "space-between" }}>
           <h1 className="sr-big" style={{ margin: 0, font: `300 96px/1.0 ${serif}`, letterSpacing: "-0.02em", maxWidth: 900, flex: "1 1 560px", textWrap: "balance" } as React.CSSProperties}>
             Every machine has something to teach AI.
           </h1>
@@ -445,16 +419,6 @@ const Home = () => {
               <span style={{ flex: "1 1 400px", font: `400 24px/1.35 ${serif}` }}>{h}</span>
             </a>
           ))}
-        </div>
-      </section>
-
-      <section className="sr-w" style={{ paddingBottom: 140, display: "flex", flexWrap: "wrap", gap: 56 }}>
-        <Label>Who we are</Label>
-        <div style={{ flex: "1 1 640px", minWidth: 0 }}>
-          <p className="sr-mid" style={{ margin: 0, font: `300 32px/1.45 ${serif}` }}>
-            Founded by Yue He after seven years inside machine data at smart cranes and Bosch connected fleets, and five months building and selling AI for real industrial failures. With founding engineers on board, a technical advisor from ETH Zürich and another with 25 years of solving machine faults in the field.
-          </p>
-          <p style={{ margin: "28px 0 0", fontSize: 15, color: C.muted }}>Warsaw · NVIDIA Inception member</p>
         </div>
       </section>
 
