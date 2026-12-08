@@ -227,12 +227,25 @@ const Home = () => {
       <style>{css}</style>
 
       <section style={{ background: C.night, color: C.paper, position: "relative", overflow: "hidden" }}>
+        <a
+          href="/veyra"
+          style={{ display: "block", textDecoration: "none", borderBottom: `1px solid ${C.line}`, background: "#082219" }}
+        >
+          <div className="sr-w" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 12, paddingTop: 12, paddingBottom: 12, fontSize: 14, color: C.mist, textAlign: "center" }}>
+            <span style={{ width: 7, height: 7, borderRadius: "50%", background: C.brass, display: "inline-block" }} aria-hidden="true" />
+            <span>
+              <b style={{ color: C.paper, fontWeight: 500 }}>Veyra is live:</b> our first product, the engineering investigator for physical AI.
+            </span>
+            <span style={{ color: C.brass, textDecoration: "underline", textUnderlineOffset: 4 }}>See Veyra</span>
+          </div>
+        </a>
         <div className="sr-w" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 20, paddingTop: 28, paddingBottom: 28 }}>
           <a href="/" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
             <img src="/brand/mark-ivory.png" alt="" width={28} height={28} />
             <span style={{ font: `400 20px ${serif}`, color: C.paper }}>Silken Reason</span>
           </a>
           <nav aria-label="Main" style={{ display: "flex", flexWrap: "wrap", gap: 32, fontSize: 15 }}>
+            <a href="/veyra" style={{ color: C.mist, textDecoration: "none" }}>Veyra</a>
             <a href="#engine" style={{ color: C.mist, textDecoration: "none" }}>Engine</a>
             <a href="#experience" style={{ color: C.mist, textDecoration: "none" }}>Experience 001</a>
             <a href="#case" style={{ color: C.mist, textDecoration: "none" }}>Evidence</a>
@@ -271,9 +284,10 @@ const Home = () => {
             <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: C.mist }}>
               Silken Reason builds Physical Experience Infrastructure. We turn real failures, interventions and verified outcomes into experience that AI can learn from.
             </p>
-            <a href="#experience" style={{ display: "inline-block", marginTop: 20, color: C.brass, fontSize: 16, textUnderlineOffset: 5 }}>
-              Step into a real failure
-            </a>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 20, fontSize: 16 }}>
+              <a href="/veyra" style={{ color: C.brass, textUnderlineOffset: 5 }}>Meet Veyra, our first product</a>
+              <a href="#experience" style={{ color: C.mist, textUnderlineOffset: 5 }}>Step into a real failure</a>
+            </div>
           </div>
         </div>
       </section>
@@ -362,7 +376,8 @@ const Home = () => {
             </div>
           </div>
           <p style={{ margin: "44px 0 0", fontSize: 15, color: C.muted }}>
-            The target architecture, commercialized in stages. First: Failure-to-Recovery Experiences.
+            The target architecture, commercialized in stages. Its investigation core is{" "}
+            <a href="/veyra" style={{ color: C.brassDeep, textUnderlineOffset: 4 }}>Veyra</a>, our first product, proven on real field failures. First experiences: Failure-to-Recovery.
           </p>
         </div>
       </section>
