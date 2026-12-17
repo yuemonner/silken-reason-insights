@@ -1,5 +1,5 @@
 import "./Home.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const C = {
   night: "#0A2A21",
@@ -186,21 +186,77 @@ const EMAIL = "hello@silkenreason.com";
 const AK = "https://akiln.silkenreason.com";
 const Arrow = () => <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg>;
 
-const Silk = () => (
-  <svg className="silk" viewBox="-320 -320 640 640" fill="none" aria-hidden="true">
-    <g transform="rotate(-32)">
-      {[0,180].map(rotation => <g key={rotation} transform={`rotate(${rotation})`}>
-      {Array.from({ length: 136 }, (_, i) => {
-        const a = i * Math.PI / 136;
-        const x = Math.cos(a), y = Math.sin(a);
-        return <ellipse key={i} cx={142*x} cy={142*y} rx={143} ry={62 + 20*y}
-          transform={`rotate(${i*180/136 + 63*x} ${142*x} ${142*y})`}
-          stroke={i % 5 === 0 ? "#fff2cc" : "#dfb972"} strokeWidth=".84" opacity={0.43+0.36*y}/>;
-      })}
-      </g>)}
-    </g>
-  </svg>
-);
+const threads = Array.from({ length: 136 }, (_, i) => {
+  const a = i * Math.PI / 136;
+  const x = Math.cos(a), y = Math.sin(a);
+  return { x: 142*x, y: 142*y, radius: 62+20*y, opacity: .43+.36*y,
+    angle: i*180/136 + 63*x, twist: 9*x, wave: 5*Math.sin(2*a) };
+});
+
+const Silk = () => {
+  const art = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    const svg = art.current!;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const frame = svg.querySelector("g")!.transform.baseVal.getItem(0);
+    const strands = Array.from(svg.querySelectorAll("ellipse"), (node, i) => ({
+      rotation: node.transform.baseVal.getItem(0), thread: threads[i % threads.length]
+    }));
+    function draw(t: number) {
+      // Keep opposite strands paired as the fold travels through the weave.
+      const phase = 2*Math.PI*t/48000;
+      const twist = Math.sin(phase), wave = Math.sin(2*phase);
+      frame.setRotate(-32 + 7*Math.sin(phase/2), 0, 0);
+      for (const {rotation, thread} of strands) {
+        rotation.setRotate(thread.angle + thread.twist*twist + thread.wave*wave, thread.x, thread.y);
+      }
+    }
+    let id = 0, elapsed = 0, last = 0, visible = false;
+    function tick(now: number) {
+      if (!last) last = now;
+      if (now - last >= 1000/30 - 1) {
+        elapsed += Math.min(now - last, 100);
+        last = now;
+        draw(elapsed);
+      }
+      id = requestAnimationFrame(tick);
+    }
+    function sync() {
+      cancelAnimationFrame(id);
+      last = 0;
+      if (reduced.matches) {
+        elapsed = 0;
+        draw(0);
+      } else if (visible && !document.hidden) id = requestAnimationFrame(tick);
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(svg);
+    reduced.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+      cancelAnimationFrame(id);
+    };
+  }, []);
+  return (
+    <svg ref={art} className="silk" viewBox="-320 -320 640 640" fill="none" aria-hidden="true">
+      <g transform="rotate(-32)">
+        {[0,180].map(rotation => <g key={rotation} transform={`rotate(${rotation})`}>
+          {threads.map(({x,y,radius,opacity,angle}, i) =>
+            <ellipse key={i} cx={x} cy={y} rx={143} ry={radius}
+              transform={`rotate(${angle} ${x} ${y})`}
+              stroke={i % 5 === 0 ? "#fff2cc" : "#dfb972"} strokeWidth=".84" opacity={opacity}/>
+          )}
+        </g>)}
+      </g>
+    </svg>
+  );
+};
 
 const Home = () => {
   useEffect(() => {document.title = "Silken Reason | The real world is our starting point."}, []);
