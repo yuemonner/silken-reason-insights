@@ -1,11 +1,6 @@
 const $=id=>document.getElementById(id)
 $('labEmail').href='mailto:hello@silkenreason.com'
 $('labEmail').textContent='hello@silkenreason.com ↗'
-const sections=[...document.querySelectorAll('section')]
-let index=0
-function chapter(){index=sections.reduce((j,e,i)=>e.getBoundingClientRect().top<=innerHeight*.42?i:j,0);$('chapter').textContent='CH 0'+index+' / '+sections[index].id}
-window.addEventListener('scroll',chapter);chapter()
-for(const [id,n] of [['next',1],['prev',-1]])$(id).onclick=()=>location.hash=sections[(index+n+sections.length)%sections.length].id
 function changeArea(){
  if($('gap').value==='We want to test how a robot detects and recovers from misalignment during assembly.')$('gap').value=''
  const partner=$('area').value==='Research partnership'
@@ -64,18 +59,64 @@ function evaluate(id){
   const hold=start===null?0:(i-start)/50
   maxHold=Math.max(maxHold,hold)
   peak=Math.max(peak,s.height??0)
-  samples.push({time_s:t,camera_mm:s.height,encoder_mm:+s.width.toFixed(2),hold_s:hold})
+  samples.push({attempt:attempts.length+1,time_s:t,camera_mm:s.height,encoder_mm:+s.width.toFixed(2),hold_s:hold})
   if(i===duration*50 || (id===2 && i===145)){
-   attempts.push({end_s:t,log:'Success',verdict:maxHold>=2?'Verified':missing?'Unknown':'Failed',peak_observed_mm:peak,longest_hold_s:maxHold})
+   const first=attempts.length ? Math.round(attempts.at(-1).end_s*50)+1 : 0
+   const slice=samples.slice(first)
+   // A retry begins while the jaws are reopening. Measure at the end of closure.
+   const closedAt=frames[id].find(([time,,y,gap])=>time>=slice[0].time_s && time<=t && y===20 && gap<70)[0]
+   const closure=samples[Math.round(closedAt*50)]
+   const loss=slice.find(v=>v.camera_mm===null)
+   const lifted=slice.find(v=>v.hold_s===maxHold && v.camera_mm===peak)
+   attempts.push({start_s:slice[0].time_s,end_s:t,grip_mm:closure.encoder_mm,grip_s:closure.time_s,
+    lost_s:loss?.time_s??null,check_s:loss?.time_s??(maxHold?lifted?.time_s:t)??t,log:'Success',verdict:maxHold>=2?'Verified':missing?'Unknown':'Failed',peak_observed_mm:peak,longest_hold_s:missing?null:maxHold})
    start=null;maxHold=0;peak=0;missing=false
   }
  }
  return {source:'Illustrative synthetic data',episode:tabs[id].textContent,rule:{min_height_mm:40,min_hold_s:2},duration,attempts,samples}
 }
+function renderEvidence(r){
+ $('axisEnd').textContent=r.duration+' s'
+ $('checks').replaceChildren()
+ r.attempts.forEach((v,i)=>{
+  const missing=v.lost_s!==null
+  const table=document.createElement('table')
+  const caption=table.createCaption()
+  caption.textContent=r.episode+' / Attempt '+(i+1)+' · '+v.verdict
+  caption.dataset.result=v.verdict
+  const head=table.createTHead().insertRow()
+  for(const name of ['Source','Reading','Assessment','Time']){
+   const cell=document.createElement('th')
+   cell.scope='col'
+   cell.textContent=name
+   head.append(cell)
+  }
+  const body=table.createTBody()
+  function row(source,value,note,time){
+   const tr=body.insertRow()
+   for(const text of [source,value,note])tr.insertCell().textContent=text
+   const jump=document.createElement('button')
+   jump.textContent=time.toFixed(2)+' s'
+   jump.setAttribute('aria-label','View '+source+' at '+jump.textContent)
+   jump.onclick=()=>{
+    pause()
+    draw(time)
+    $('seek').focus({preventScroll:true})
+    $('stage').scrollIntoView({block:'center'})
+   }
+   tr.insertCell().append(jump)
+  }
+  row('Controller',v.log,'Reported',v.end_s)
+  row('Jaw gap',v.grip_mm+' mm',v.grip_mm===0?'Empty closure':v.grip_mm===40?'Part width matched':'Check width',v.grip_s)
+  row('Camera lift',missing?'View lost':v.peak_observed_mm+' mm',missing?'Unknown':v.peak_observed_mm>=40?'≥ 40 mm met':'Below 40 mm',v.check_s)
+  row('Hold time',missing?'Unmeasured':v.longest_hold_s.toFixed(2)+' s',missing?'Unknown':v.longest_hold_s>=2?'≥ 2 s met':'Under 2 s',v.check_s)
+  $('checks').append(table)
+ })
+}
 const records=frames.map((_,i)=>evaluate(i))
 let current=0,t=0,raf=0,origin=0
 function draw(tNow){
- const r=records[current],s=sample(current,tNow),a=r.samples[Math.floor(tNow*50)]
+ const r=records[current],s=sample(current,tNow),a=r.samples[Math.floor(tNow*50+1e-8)]
  t=tNow
  const finished=t>=r.duration,blocked=s.height===null
  const x=320+2.4*(s.x-300),y=316-2.4*Math.min(80,s.y)
@@ -92,7 +133,7 @@ function draw(tNow){
  $('hold').textContent=blocked?'Unknown':a.hold_s.toFixed(2)+' s'
  const pos=320*t/r.duration
  $('cursor').setAttribute('d','M'+pos+' 0v66')
- $('trace').setAttribute('d',r.samples.slice(0,1+Math.floor(t*50)).filter(v=>v.camera_mm!==null).map((v,i)=>(i?'L':'M')+(320*v.time_s/r.duration).toFixed(2)+' '+(62-v.camera_mm*.9)).join(''))
+ $('trace').setAttribute('d',r.samples.slice(0,1+Math.floor(t*50+1e-8)).filter(v=>v.camera_mm!==null).map((v,i)=>(i?'L':'M')+(320*v.time_s/r.duration).toFixed(2)+' '+(62-v.camera_mm*.9)).join(''))
  const done=r.attempts.filter(v=>t>=v.end_s)
  const state=finished?(done.length===2&&done[0].verdict==='Failed'&&done[1].verdict==='Verified'?'Recovered':done.at(-1).verdict):done.length?'Retrying':'Observing'
  $('claim').textContent=finished?(done.length===2?'2 × Success':'Success'):done.length?'1 × Success':'Running'
@@ -128,6 +169,7 @@ function selectEpisode(i,animate=true){
  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  $('seek').max=r.duration
  $('duration').textContent=r.duration+'.0 s'
+ renderEvidence(r)
  $('record').textContent=JSON.stringify({...r,samples:undefined},null,2)
  const play=animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches
  draw(play?0:r.duration)

@@ -43,3 +43,30 @@
 @media(max-width:600px){#capabilities{padding:56px var(--pad)}.signals{display:flex;flex-direction:column}.signals .line{font-size:12px}.signals svg{max-height:58px}.finding{order:-1;padding:14px 0;border-bottom:1px solid #55564f}.finding h3{margin:6px 0}.finding p{margin:6px 0;min-height:0}.modes button{font-size:14px;padding:12px 3px 12px 0}.modes button:before{display:block;margin-bottom:4px}.line{font-size:11px}.transport button{width:70px;font-size:14px}.tally{font-size:14px}#stage{min-height:0}#demo h2{font-size:10vw}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #duration{white-space:nowrap}#seek{flex:1;width:auto}
+.toolbar a{max-width:none}
+#method{background:#e8e2d7;border-bottom:1px solid #b9b1a3}
+#method i{color:#aa351e}
+.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:4vw}
+.principles article{border-top:1px solid #a49e94;padding-top:24px}
+.principles p{margin:16px 0 0;max-width:38ch}
+#evidence{margin-top:24px;border-top:1px solid #686961;padding-top:32px}
+.ehead{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#export{border:1px solid #ff795c;padding:12px 18px}
+#export:hover{color:#151712;background:#ff795c}
+#sourceNote{max-width:none;font-size:15px;margin:12px 0;color:#cccac0}
+#checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,485px),1fr));gap:3vw;padding:15px 0 36px}
+#checks table{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
+#checks caption{text-align:left;font:14px/1.5 monospace;text-transform:uppercase;letter-spacing:.045em;padding:12px 0}
+#checks [data-result=Verified]{color:#b4d6bc}
+#checks [data-result=Failed]{color:#ff8966}
+#checks th,#checks td{border-bottom:1px solid #ffffff27;padding:10px 6px 10px 0}
+#checks th{font:13px monospace;text-transform:uppercase;color:#b8bbb1}
+#checks :is(td,th):last-child{text-align:right;padding-right:0}
+#checks button{color:#ff987e;text-decoration:underline;text-underline-offset:4px;font:14px monospace;white-space:nowrap;min-height:28px}
+#checks button:hover{color:white}
+#demo details summary{cursor:pointer}
+.nextsteps{border-top:1px solid #ffffff57;padding-top:24px;margin-top:42px}
+.nextsteps b{font:29px Georgia,serif;letter-spacing:-.03em}
+.nextsteps p{margin:12px 0 0}
+@media(max-width:850px){.principles{grid-template-columns:1fr;gap:24px}.principles p{max-width:60ch}.principles article{padding-top:16px}}
+@media(max-width:580px){#checks table{font-size:clamp(12px,3.35vw,15px)}#checks th,#checks button{font-size:11px}#checks td{overflow-wrap:anywhere}#checks caption{font-size:12px}.toolbar{font-size:10px}#checks td:nth-child(3){max-width:22vw}}
