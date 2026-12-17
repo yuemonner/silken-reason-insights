@@ -1,4 +1,6 @@
 const $=id=>document.getElementById(id)
+$('labEmail').href='mailto:hello@silkenreason.com'
+$('labEmail').textContent='hello@silkenreason.com ↗'
 const sections=[...document.querySelectorAll('section')]
 let index=0
 function chapter(){index=sections.reduce((j,e,i)=>e.getBoundingClientRect().top<=innerHeight*.42?i:j,0);$('chapter').textContent='CH 0'+index+' / '+sections[index].id}
