@@ -1,3 +1,4 @@
+import "./Home.css";
 import { useEffect, useState } from "react";
 
 const C = {
@@ -166,36 +167,6 @@ const Experience = () => {
   );
 };
 
-const Marquee = () => {
-  const items = ["Battery systems", "Autonomous vehicles", "Heavy machinery", "Robot fleets", "Energy storage", "EV powertrains", "Industrial equipment"];
-  const row = [...items, ...items];
-  return (
-    <div aria-hidden="true" style={{ overflow: "hidden", borderBottom: `1px solid ${C.rule}`, background: C.paper, padding: "22px 0" }}>
-      <div className="sr-marq" style={{ font: `300 26px ${serif}`, color: C.body, whiteSpace: "nowrap" }}>
-        {row.map((t, i) => (
-          <span key={i} style={{ display: "inline-flex", gap: 56 }}>
-            <span>{t}</span>
-            <span style={{ color: C.brass }}>◦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const LOOP = [
-  ["Failure", "A machine does something no manual predicts."],
-  ["Investigation", "Teams rebuild the event from scattered logs and hunches."],
-  ["Intervention", "A test or a fix reveals what the logs could not."],
-  ["Verified outcome", "The real cause is finally known."],
-];
-
-const AUDIENCES = [
-  ["For AI labs and environment builders", "Paid evaluations of your models on real engineering tasks, then annual licenses to experience data and environments."],
-  ["For physical AI companies", "Real failure experience and benchmarks before your fleet scales, from machines and brands you don’t operate."],
-  ["For OEMs, fleets and insurers", "Failure investigations, warranty disputes and battery truth checks, priced per case, with anonymized reuse agreed up front."],
-];
-
 const NOTES = [
   ["Note 003", "We changed the physics. The model’s uncertainty barely noticed."],
   ["Note 002", "Does each deployment make the next one cheaper?"],
@@ -212,104 +183,78 @@ const FIGURES = [
 const LINKEDIN = "https://www.linkedin.com/company/145546297/";
 const EMAIL = "hello@silkenreason.com";
 
-const Home = () => {
-  useEffect(() => {
-    document.title = "Silken Reason | Physical Experience Infrastructure";
-  }, []);
+const AK = "https://akiln.silkenreason.com";
+const Arrow = () => <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.35" aria-hidden="true"><path d="M3 17 17 3M4 3H17V16"/></svg>;
 
+const Silk = () => (
+  <svg className="silk" viewBox="-320 -320 640 640" fill="none" aria-hidden="true">
+    <g transform="rotate(-32)">
+      {[0,180].map(rotation => <g key={rotation} transform={`rotate(${rotation})`}>
+      {Array.from({ length: 136 }, (_, i) => {
+        const a = i * Math.PI / 136;
+        const x = Math.cos(a), y = Math.sin(a);
+        return <ellipse key={i} cx={142*x} cy={142*y} rx={143} ry={62 + 20*y}
+          transform={`rotate(${i*180/136 + 63*x} ${142*x} ${142*y})`}
+          stroke={i % 5 === 0 ? "#fff2cc" : "#dfb972"} strokeWidth=".84" opacity={0.43+0.36*y}/>;
+      })}
+      </g>)}
+    </g>
+  </svg>
+);
+
+const Home = () => {
+  useEffect(() => {document.title = "Silken Reason | The real world is our starting point."}, []);
   return (
     <div className="sr-home" style={{ fontFamily: "Inter, Arial, sans-serif", color: C.ink, background: C.paper, minHeight: "100vh" }}>
       <style>{css}</style>
-
-      <section style={{ background: C.night, color: C.paper, position: "relative", overflow: "hidden" }}>
-        <a
-          href="/veyra"
-          style={{ display: "block", textDecoration: "none", borderBottom: `1px solid ${C.line}`, background: "#082219" }}
-        >
-          <div className="sr-w" style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", alignItems: "center", gap: 12, paddingTop: 12, paddingBottom: 12, fontSize: 14, color: C.mist, textAlign: "center" }}>
-            <span style={{ width: 7, height: 7, borderRadius: "50%", background: C.brass, display: "inline-block" }} aria-hidden="true" />
-            <span>
-              <b style={{ color: C.paper, fontWeight: 500 }}>Veyra is live:</b> our first product, the engineering investigator for physical AI.
-            </span>
-            <span style={{ color: C.brass, textDecoration: "underline", textUnderlineOffset: 4 }}>See Veyra</span>
+      <header className="sr-mast">
+      <div className="sr-w">
+        <div className="sr-top">
+          <a className="sr-logo" href="/"><img src="/brand/mark-ivory.png" alt="" width="34" height="34"/>Silken Reason</a>
+          <nav aria-label="Main"><a href={AK}>Akiln <Arrow/></a><a href="/veyra">Veyra</a><a href="/research">Research</a><a href="/about">About</a><a href="#contact">Contact</a></nav>
+        </div>
+        <div className="sr-intro">
+          <div className="sr-copy">
+            <div className="sr-caption">Intelligence. Technology. Experience.</div>
+            <h1>The real world<br/>is our<br/><em>starting point.</em></h1>
+            <p>We create technologies that learn from, interact with, and enrich the world we inhabit.</p>
+            <a className="sr-gold" href={AK}>Explore Akiln Research Lab <Arrow/></a>
           </div>
-        </a>
-        <div className="sr-w" style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 20, paddingTop: 28, paddingBottom: 28 }}>
-          <a href="/" style={{ display: "flex", alignItems: "center", gap: 12, textDecoration: "none" }}>
-            <img src="/brand/mark-ivory.png" alt="" width={28} height={28} />
-            <span style={{ font: `400 20px ${serif}`, color: C.paper }}>Silken Reason</span>
-          </a>
-          <nav aria-label="Main" style={{ display: "flex", flexWrap: "wrap", gap: 32, fontSize: 15 }}>
-            <a href="/veyra" style={{ color: C.mist, textDecoration: "none" }}>Veyra</a>
-            <a href="#engine" style={{ color: C.mist, textDecoration: "none" }}>Engine</a>
-            <a href="#experience" style={{ color: C.mist, textDecoration: "none" }}>Experience 001</a>
-            <a href="#case" style={{ color: C.mist, textDecoration: "none" }}>Evidence</a>
-            <a href="#notes" style={{ color: C.mist, textDecoration: "none" }}>Notes</a>
-            <a href="#contact" style={{ color: C.paper, textDecoration: "underline", textUnderlineOffset: 5 }}>Contact</a>
-          </nav>
+          <Silk/>
         </div>
-
-
-        <div className="sr-w" style={{ paddingTop: 120, paddingBottom: 140, display: "flex", flexWrap: "wrap", gap: 48, alignItems: "flex-end", justifyContent: "space-between" }}>
-          <h1 className="sr-big" style={{ margin: 0, font: `300 96px/1.0 ${serif}`, letterSpacing: "-0.02em", maxWidth: 900, flex: "1 1 560px", textWrap: "balance" } as React.CSSProperties}>
-            Every machine has something to teach AI.
-          </h1>
-          <div style={{ flex: "0 1 340px", minWidth: 0 }}>
-            <p style={{ margin: 0, fontSize: 17, lineHeight: 1.6, color: C.mist }}>
-              Silken Reason builds Physical Experience Infrastructure. We turn real failures, interventions and verified outcomes into experience that AI can learn from.
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 24, marginTop: 20, fontSize: 16 }}>
-              <a href="/veyra" style={{ color: C.brass, textUnderlineOffset: 5 }}>Meet Veyra, our first product</a>
-              <a href="#experience" style={{ color: C.mist, textUnderlineOffset: 5 }}>Step into a real failure</a>
-            </div>
+        <div className="sr-footline"><a href="#akiln">Featured research ↓</a><span>Silken Reason &nbsp; / &nbsp; 01</span></div>
+      </div>
+      </header>
+      <section className="sr-w sr-feature" id="akiln">
+        <div><div className="sr-caption">Featured lab</div><h2>Akiln<span>.</span></h2>
+          <h3>Real-world research for AI that acts.</h3>
+          <p>When a robot loses its grip, what did its model miss? Akiln turns questions like this into controlled experiments, learning environments and tests for robots and AI agents.</p>
+          <div className="sr-links"><a href={AK}>Visit Akiln <Arrow/></a><a href={AK+"#contact"}>Propose a study <Arrow/></a></div>
+        </div>
+        <a className="sr-photo" href={AK+"#demo"}><img src="/brand/akiln.webp" alt="A two-jaw gripper holding a red cylinder" /><span>Interactive simulation <b>Try the grip test <Arrow/></b></span></a>
+      </section>
+      <section id="engine" className="sr-w sr-veyra">
+        <div><div className="sr-caption">Applied intelligence</div><h2>Veyra</h2></div>
+        <div><h3>What changed inside the machine?</h3><p>Veyra helps engineers trace a failure across software, electronics and physical behavior, then choose the next check that could explain it.</p>
+        <div className="sr-links"><a href="/veyra">Explore Veyra <Arrow/></a><a href="#case">Read the field case ↓</a></div></div>
+      </section>
+      <section className="sr-philosophy">
+        <div className="sr-w">
+          <div className="sr-caption">Our philosophy</div>
+          <h2>Experience is both how intelligence learns and what technology should enrich.</h2>
+          <div className="sr-principles">
+            <div><h3>Perceive the world.</h3><p>Make subtle changes in machines and spaces easier to notice and measure.</p></div>
+            <div><h3>Learn from the world.</h3><p>Compare what a system predicted with what actually happened, then test what it learned.</p></div>
+            <div><h3>Enrich the human experience.</h3><p>Design technology around how people live, work and feel in the spaces they inhabit.</p></div>
           </div>
+          <a href="/about">About Silken Reason <Arrow/></a>
         </div>
       </section>
-
-      <Marquee />
-
-      <section className="sr-w" style={{ paddingTop: 140, paddingBottom: 120, display: "flex", flexWrap: "wrap", gap: 56 }}>
-        <Label>
-          What we see
-          <br />
-          in every investigation
-        </Label>
-        <div style={{ flex: "1 1 640px", minWidth: 0 }}>
-          <p className="sr-mid" style={{ margin: 0, font: `300 40px/1.35 ${serif}` }}>
-            The physical world generates experience every day. A battery drifts. A robot stalls in a doorway. An excavator stops at a remote mine. Engineers work out why, and then the lesson stays in one ticket, one team, one company.
-          </p>
-          <p className="sr-mid" style={{ margin: "40px 0 0", font: `300 40px/1.35 ${serif}`, color: C.brassDeep }}>
-            Companies can build their own AI. No single company can generate all the experience it needs.
-          </p>
-        </div>
-      </section>
-
-      <section className="sr-w" style={{ paddingBottom: 140, display: "flex", flexWrap: "wrap", gap: 56 }}>
-        <Label>The lost loop</Label>
-        <ol style={{ flex: "1 1 640px", minWidth: 0, listStyle: "none", margin: 0, padding: 0, borderLeft: `1px solid ${C.rule}`, position: "relative" }}>
-          <span className="sr-travel" aria-hidden="true" />
-          {LOOP.map(([h, d]) => (
-            <li key={h} style={{ padding: "0 0 34px 36px", position: "relative" }}>
-              <span style={{ position: "absolute", left: -5, top: 14, width: 9, height: 9, borderRadius: "50%", background: C.ink }} />
-              <p style={{ margin: 0, font: `400 30px ${serif}` }}>{h}</p>
-              <p style={{ margin: "6px 0 0", color: C.body, fontSize: 17 }}>{d}</p>
-            </li>
-          ))}
-          <li style={{ padding: "0 0 0 36px", position: "relative" }}>
-            <span style={{ position: "absolute", left: -6, top: 13, width: 11, height: 11, borderRadius: "50%", background: C.brass, border: `1px solid ${C.brassDeep}` }} />
-            <p style={{ margin: 0, font: `400 30px ${serif}`, color: C.brassDeep }}>Usually, the end. With us, the beginning.</p>
-            <p style={{ margin: "6px 0 0", color: C.body, fontSize: 17 }}>
-              We keep it, with the rights to reuse it, and turn it into data, environments and benchmarks.
-            </p>
-          </li>
-        </ol>
-      </section>
-
       <section id="experience" style={{ background: C.night, color: C.paper, padding: "110px 0" }}>
         <div className="sr-w">
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: 24, marginBottom: 40 }}>
             <h2 className="sr-mid" style={{ margin: 0, font: `300 52px/1.1 ${serif}`, maxWidth: 760 }}>
-              An AI model steps into a real failure and is scored on how it reasons.
+              Which evidence would you ask for next?
             </h2>
             <p style={{ margin: 0, font: `400 13px/1.7 ${mono}`, color: C.fog }}>
               Experience 001 · battery systems
@@ -318,41 +263,6 @@ const Home = () => {
             </p>
           </div>
           <Experience />
-        </div>
-      </section>
-
-      <section id="engine" className="sr-w" style={{ paddingTop: 140, paddingBottom: 120, display: "flex", flexWrap: "wrap", gap: 56 }}>
-        <Label>
-          The Physical
-          <br />
-          Experience Engine
-        </Label>
-        <div style={{ flex: "1 1 640px", minWidth: 0 }}>
-          <h2 className="sr-mid" style={{ margin: 0, font: `300 52px/1.12 ${serif}`, maxWidth: 820 }}>
-            Real incidents in. Experience AI can practise on, out.
-          </h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 32, marginTop: 60, alignItems: "center" }}>
-            <div style={{ flex: "1 1 200px", minWidth: 0, font: `400 19px/2 ${serif}`, color: C.body }}>
-              Machine telemetry<br />Failure incidents<br />Engineering experiments<br />Interventions and outcomes
-            </div>
-            <svg aria-hidden="true" width="48" height="10" style={{ flex: "0 0 48px" }}>
-              <line className="sr-flow" x1="0" y1="5" x2="48" y2="5" stroke={C.brassDeep} strokeWidth="1.5" />
-            </svg>
-            <img className="sr-spin" src="/brand/mark-green.png" alt="" width={120} height={120} style={{ flex: "0 0 auto" }} />
-            <svg aria-hidden="true" width="48" height="10" style={{ flex: "0 0 48px" }}>
-              <line className="sr-flow" x1="0" y1="5" x2="48" y2="5" stroke={C.brassDeep} strokeWidth="1.5" />
-            </svg>
-            <div style={{ flex: "1 1 220px", minWidth: 0, fontSize: 16, lineHeight: 2 }}>
-              Reconstruct the evidence<br />Test and falsify causes<br />Verify the intervention<br />Compile it into an executable task
-            </div>
-            <div style={{ flex: "1 1 220px", minWidth: 0, font: `400 19px/2 ${serif}`, color: C.brassDeep }}>
-              Experience data<br />Experience environments<br />Experience benchmarks
-            </div>
-          </div>
-          <p style={{ margin: "44px 0 0", fontSize: 15, color: C.muted }}>
-            The target architecture, commercialized in stages. Its investigation core is{" "}
-            <a href="/veyra" style={{ color: C.brassDeep, textUnderlineOffset: 4 }}>Veyra</a>, our first product, proven on real field failures. First experiences: Failure-to-Recovery.
-          </p>
         </div>
       </section>
 
@@ -370,7 +280,7 @@ const Home = () => {
               A battery’s reported charge fell about forty points with almost no matching discharge. Three explanations were still possible. Our system kept all three, named the missing evidence and proposed the test that would separate them. The manufacturer later confirmed the cause: state-of-charge estimation drift.
             </p>
             <p style={{ margin: "48px 0 0", font: `italic 300 28px/1.45 ${serif}`, color: C.body, maxWidth: 720 }}>
-              Then we changed the physics of a simulated system. The model’s errors grew; its uncertainty barely moved. AI doesn’t know what it hasn’t experienced.
+              Then we changed the physics of a simulated system. The model’s errors grew; its uncertainty barely moved. When can we trust a model’s confidence?
             </p>
           </div>
           <div style={{ flex: "0 1 260px", minWidth: 0, fontSize: 15, lineHeight: 1.5, color: C.body }}>
@@ -382,29 +292,13 @@ const Home = () => {
               </p>
             ))}
             <p style={{ margin: "14px 0 0", fontSize: 13, color: C.muted }}>
-              Technical validation on historical data, not a paid deployment. Training results are early research.
+              Internal evaluation using historical and simulated cases.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="sr-w" style={{ paddingTop: 140, paddingBottom: 120, display: "flex", flexWrap: "wrap", gap: 56 }}>
-        <Label>
-          Earned once.
-          <br />
-          Licensed many times.
-        </Label>
-        <div style={{ flex: "1 1 640px", minWidth: 0 }}>
-          {AUDIENCES.map(([h, d], i) => (
-            <div key={h} style={{ display: "flex", flexWrap: "wrap", gap: 24, padding: "30px 0", borderTop: `1px solid ${C.rule}`, borderBottom: i === AUDIENCES.length - 1 ? `1px solid ${C.rule}` : undefined }}>
-              <p style={{ flex: "1 1 300px", margin: 0, font: `300 34px/1.2 ${serif}` }}>{h}</p>
-              <p style={{ flex: "1 1 300px", margin: 0, fontSize: 17, lineHeight: 1.6, color: C.body }}>{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="notes" className="sr-w" style={{ paddingBottom: 130, display: "flex", flexWrap: "wrap", gap: 56 }}>
+      <section id="notes" className="sr-w" style={{ paddingTop: 105, paddingBottom: 110, display: "flex", flexWrap: "wrap", gap: 56 }}>
         <Label>Notes from the field</Label>
         <div style={{ flex: "1 1 640px", minWidth: 0 }}>
           {NOTES.map(([n, h], i) => (
@@ -426,18 +320,18 @@ const Home = () => {
         <div className="sr-w">
           <img className="sr-spin" src="/brand/mark-ivory.png" alt="" width={64} height={64} style={{ marginBottom: 40 }} />
           <h2 className="sr-giant" style={{ margin: 0, font: `300 120px/0.98 ${serif}`, letterSpacing: "-0.02em", maxWidth: 1180 }}>
-            Let your failures teach something.
+            What should we explore together?
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 48, marginTop: 64, justifyContent: "space-between", alignItems: "flex-end" }}>
             <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, color: C.mist, maxWidth: 520 }}>
-              Request an evaluation of your models, or partner with us on experience from your machines.
+              For a research proposal, contact <a style={{color:C.brass}} href={AK+"#contact"}>Akiln Research Lab</a>. For engineering collaborations and general inquiries, write to Silken Reason.
             </p>
             <a href={`mailto:${EMAIL}`} style={{ font: `400 28px ${serif}`, color: C.brass, textUnderlineOffset: 6 }}>
               {EMAIL}
             </a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, marginTop: 120, paddingTop: 24, borderTop: `1px solid ${C.line}`, fontSize: 14, color: C.sage }}>
-            <span>© 2026 Silken Reason · Physical Experience Infrastructure</span>
+            <span>© 2026 Silken Reason · Intelligence, technology and experience</span>
             <span style={{ display: "flex", gap: 24 }}>
               <a href={LINKEDIN} target="_blank" rel="noreferrer" style={{ color: C.sage }}>LinkedIn</a>
               <a href="/research" style={{ color: C.sage }}>Research archive</a>

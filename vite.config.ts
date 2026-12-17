@@ -51,6 +51,10 @@ const staticRoutes = (): Plugin => ({
         .replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`)
         .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(r.title)}$2`)
         .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${esc(r.title)}$2`);
+      if (r.path.startsWith("/veyra")) {
+        page = page.replaceAll("brand/silken-reason-mark.png", "og-image-v2.png?v=veyra")
+          .replaceAll("Silken Reason circle and dot", "Silken Reason and Veyra");
+      }
       if (r.description) {
         page = page
           .replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(r.description)}$2`)

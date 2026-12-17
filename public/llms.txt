@@ -1,10 +1,14 @@
 # Silken Reason
 
-> Independent research lab studying intelligence in real-world systems.
+> The real world is our starting point.
 
-Silken Reason studies distributed intelligence, decision systems, physical intelligence, memory and adaptation.
+Silken Reason is an independent technology company exploring the relationship between intelligence, experience and reality.
 
-Veyra is the first product from Silken Reason Lab.
+Featured lab: [Akiln Research Lab](https://akiln.silkenreason.com/) investigates how robots and AI agents learn from real-world experiments.
+
+[Propose a study](https://akiln.silkenreason.com/#contact) · [Research agenda](https://akiln.silkenreason.com/#research)
+
+[Veyra](https://www.silkenreason.com/veyra) is our applied engineering intelligence project.
 
 Veyra helps teams understand what changed, decide what to do, track what actually worked and reuse that history when a similar operational case appears again.
 
