@@ -51,6 +51,8 @@ const FIELDS = [
 ] as const;
 
 const css = `
+.sr-data .sr-w{max-width:1320px;margin-inline:auto;padding-inline:56px;box-sizing:border-box}
+@media(max-width:850px){.sr-data .sr-w{padding-inline:6vw}}
 .sr-data .sr-intro{min-height:min(620px,calc(100svh - 160px))}
 .sr-data .sr-intro h1{max-width:13ch}
 .sr-data .sr-intro p{max-width:46ch}
