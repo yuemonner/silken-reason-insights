@@ -8,6 +8,8 @@ Featured lab: [Akiln Research Lab](https://akiln.silkenreason.com/) investigates
 
 [Propose a study](https://akiln.silkenreason.com/#contact) · [Research agenda](https://akiln.silkenreason.com/#research)
 
+[Data partnerships](https://www.silkenreason.com/data): data acquisition, custom collection, validation and licensing for research, training, evaluation and deployment. [Discuss data requirements](https://www.silkenreason.com/data#request)
+
 [Veyra](https://www.silkenreason.com/veyra) is our applied engineering intelligence project.
 
 Veyra helps teams understand what changed, decide what to do, track what actually worked and reuse that history when a similar operational case appears again.
