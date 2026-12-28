@@ -16,6 +16,7 @@ import Blog from "./pages/Blog";
 import BlogSection from "./pages/BlogSection";
 import ArticlePage from "./pages/ArticlePage";
 import Contact from "./pages/Contact";
+import Data from "./pages/Data";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -41,6 +42,7 @@ const App = () => (
           <Route path="/veyra/evaluation" element={<Navigate to="/veyra" replace />} />
           <Route path="/veyra/field-case" element={<VeyraFieldCase />} />
           <Route path="/veyra/technology" element={<VeyraTechnology />} />
+          <Route path="/data" element={<Data />} />
           <Route path="/research" element={<Research />} />
           <Route path="/conversations" element={<Conversations />} />
           <Route path="/about" element={<About />} />

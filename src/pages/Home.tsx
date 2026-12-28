@@ -1,5 +1,6 @@
 import "./Home.css";
 import { useEffect, useRef, useState } from "react";
+import { USES } from "./Data";
 
 const C = {
   night: "#0A2A21",
@@ -267,20 +268,31 @@ const Home = () => {
       <div className="sr-w">
         <div className="sr-top">
           <a className="sr-logo" href="/"><img src="/brand/mark-ivory.png" alt="" width="34" height="34"/>Silken Reason</a>
-          <nav aria-label="Main"><a href={AK}>Akiln <Arrow/></a><a href="/veyra">Veyra</a><a href="/research">Research</a><a href="/about">About</a><a href="#contact">Contact</a></nav>
+          <nav aria-label="Main"><a href={AK}>Akiln <Arrow/></a><a href="/veyra">Veyra</a><a href="/data">Data</a><a href="/research">Research</a><a href="/about">About</a><a href="#contact">Contact</a></nav>
         </div>
         <div className="sr-intro">
           <div className="sr-copy">
             <div className="sr-caption">Intelligence. Technology. Experience.</div>
             <h1>The real world<br/>is our<br/><em>starting point.</em></h1>
-            <p>We create technologies that learn from, interact with, and enrich the world we inhabit.</p>
-            <a className="sr-gold" href={AK}>Explore Akiln Research Lab <Arrow/></a>
+            <p>We develop technologies, research methods and data infrastructure that connect artificial intelligence with the real world.</p>
+            <div className="sr-ctas"><a className="sr-gold" href={AK}>Explore Akiln Research Lab <Arrow/></a><a className="sr-ghost" href="/data">Data partnerships <Arrow/></a></div>
           </div>
           <Silk/>
         </div>
-        <div className="sr-footline"><a href="#akiln">Featured research ↓</a><span>Silken Reason &nbsp; / &nbsp; 01</span></div>
+        <div className="sr-footline"><a href="#data">Data infrastructure ↓</a><span>Silken Reason &nbsp; / &nbsp; 01</span></div>
       </div>
       </header>
+      <section className="sr-w sr-datainfra" id="data">
+        <div><div className="sr-caption">Data infrastructure</div>
+          <h2>The intelligence behind real-world data.</h2>
+          <p>We work with data owners, technical specialists and research partners to make complex real-world data accessible, structured and usable.</p>
+          <p>From specialized acquisition to custom collection, validation and licensing, we help research and engineering teams obtain the evidence their systems need.</p>
+          <div className="sr-links"><a href="/data">Explore data partnerships <Arrow/></a><a href="/data#request">Discuss your requirements <Arrow/></a></div>
+        </div>
+        <ul aria-label="What the data is for">
+          {USES.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}
+        </ul>
+      </section>
       <section className="sr-w sr-feature" id="akiln">
         <div><div className="sr-caption">Featured lab</div><h2>Akiln<span>.</span></h2>
           <h3>Real-world research for AI that acts.</h3>
@@ -380,7 +392,7 @@ const Home = () => {
           </h2>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 48, marginTop: 64, justifyContent: "space-between", alignItems: "flex-end" }}>
             <p style={{ margin: 0, fontSize: 19, lineHeight: 1.6, color: C.mist, maxWidth: 520 }}>
-              For a research proposal, contact <a style={{color:C.brass}} href={AK+"#contact"}>Akiln Research Lab</a>. For engineering collaborations and general inquiries, write to Silken Reason.
+              For data requirements, start with <a style={{color:C.brass}} href="/data#request">Data partnerships</a>. For a research proposal, contact <a style={{color:C.brass}} href={AK+"#contact"}>Akiln Research Lab</a>. For engineering collaborations and general inquiries, write to Silken Reason.
             </p>
             <a href={`mailto:${EMAIL}`} style={{ font: `400 28px ${serif}`, color: C.brass, textUnderlineOffset: 6 }}>
               {EMAIL}
@@ -390,6 +402,7 @@ const Home = () => {
             <span>© 2026 Silken Reason · Intelligence, technology and experience</span>
             <span style={{ display: "flex", gap: 24 }}>
               <a href={LINKEDIN} target="_blank" rel="noreferrer" style={{ color: C.sage }}>LinkedIn</a>
+              <a href="/data" style={{ color: C.sage }}>Data partnerships</a>
               <a href="/research" style={{ color: C.sage }}>Research archive</a>
             </span>
           </div>

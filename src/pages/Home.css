@@ -59,3 +59,19 @@
 .sr-principles p{margin:14px 0 0;color:#465b50;line-height:1.55;font-size:17px}
 .sr-philosophy a{display:inline-flex;gap:12px;align-items:center;margin-top:45px;border-bottom:1px solid #98855f;padding-bottom:6px}
 @media(max-width:740px){.sr-principles{grid-template-columns:1fr;gap:28px}.sr-top{flex-wrap:wrap;gap:18px}.sr-top nav{gap:10px;width:100%}.sr-top nav a{font-size:clamp(12px,3.55vw,15px)}.sr-copy .sr-caption{font-size:clamp(9px,2.4vw,12px);letter-spacing:.07em}}
+
+.sr-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.sr-ctas .sr-gold{margin-top:0}
+.sr-home .sr-ghost{display:inline-flex;align-items:center;gap:30px;padding:15px 20px;border:1px solid #e5c48699;color:#f4f0e6;font-size:15px;font-weight:500}
+.sr-ghost svg{width:15px}
+.sr-datainfra{display:grid;grid-template-columns:52% 42%;gap:6%;align-items:start;padding-block:clamp(65px,9vw,130px) 0}
+.sr-datainfra h2{font:300 clamp(38px,4.4vw,64px)/1.08 var(--display);letter-spacing:-.045em;margin:24px 0 22px;max-width:16ch}
+.sr-datainfra p{font-size:clamp(17px,1.35vw,20px);line-height:1.55;color:#49584f;margin:0 0 16px;max-width:52ch;letter-spacing:-.015em}
+.sr-datainfra .sr-links{margin-top:28px}
+.sr-datainfra ul{list-style:none;margin:58px 0 0;padding:0}
+.sr-datainfra li{display:grid;gap:4px;padding:16px 0;border-top:1px solid #c9c1b0}
+.sr-datainfra li:last-child{border-bottom:1px solid #c9c1b0}
+.sr-datainfra li b{font:400 22px/1.2 var(--display);letter-spacing:-.02em;color:#13261e}
+.sr-datainfra li span{font-size:15px;line-height:1.5;color:#5e6e66}
+@media(max-width:850px){.sr-datainfra{grid-template-columns:1fr;gap:20px}.sr-datainfra ul{margin-top:12px}}
+@media(max-width:650px){.sr-home .sr-ghost,.sr-home .sr-gold{gap:16px}}
