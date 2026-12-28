@@ -26,9 +26,18 @@ const CAPABILITIES: [string, string][] = [
 
 const STEPS: [string, string][] = [
   ["Requirements", "You describe the data, its intended use and the technical specification it must meet."],
-  ["Samples", "We share representative samples and documentation so your team can assess fit before any commitment."],
+  ["Technical assessment", "We identify relevant data sources and provide representative samples or technical documentation for qualified requirements."],
   ["Agreement", "Scope, volume, acceptance criteria, licence terms and delivery schedule are agreed in writing."],
   ["Delivery", "Data is validated against the agreed criteria and delivered through controlled access."],
+];
+
+const EVIDENCE = [
+  "Sensor configuration and recording conditions",
+  "Timestamp alignment and completeness",
+  "Task, action and outcome metadata",
+  "Hardware and environment specifications",
+  "Known limitations and quality findings",
+  "Data provenance and licensing scope",
 ];
 
 const FIELDS = [
@@ -63,6 +72,10 @@ const css = `
 .sr-data .sr-why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw;align-items:start}
 .sr-data .sr-why p{font-size:18px;line-height:1.6;color:#465b50;margin:20px 0 0;max-width:52ch}
 .sr-data .sr-why a{display:inline-flex;gap:10px;align-items:center;margin-top:28px;border-bottom:1px solid #98855f;padding-bottom:5px}
+.sr-data .sr-evidence{background:#eae4d6}
+.sr-data .sr-ev{list-style:none;margin:22px 0 0;padding:0}
+.sr-data .sr-ev li{padding:14px 0;border-top:1px solid #c9c1b0;font:400 clamp(19px,1.6vw,23px)/1.3 var(--display);letter-spacing:-.02em;color:#13261e}
+.sr-data .sr-ev li:last-child{border-bottom:1px solid #c9c1b0}
 .sr-data #request{background:#0a2a21;color:#f4f0e6}
 .sr-data #request h2{color:#f4f0e6}
 .sr-data form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin-top:48px}
@@ -135,11 +148,24 @@ const Data = () => {
 
       <section className="sr-w" aria-labelledby="how">
         <div className="sr-caption">How we work</div>
-        <h2 id="how">Samples first. Terms in writing. Then delivery.</h2>
+        <h2 id="how">Requirements first. Evidence before commitment.</h2>
         <div className="sr-steps">
           {STEPS.map(([h, p], i) => <div className="sr-step" key={h}><span>{String(i + 1).padStart(2, "0")}</span><h3>{h}</h3><p>{p}</p></div>)}
         </div>
-        <p className="sr-note">Every dataset we offer is supplied with the data owner's permission for the agreed use. Personal data is removed or handled under the agreed terms, and the source of each record is documented.</p>
+        <p className="sr-note">Data provenance, permitted uses, privacy requirements and any necessary de-identification are established for each engagement before delivery.</p>
+      </section>
+
+      <section className="sr-evidence" aria-labelledby="evidence">
+        <div className="sr-w sr-why">
+          <div>
+            <div className="sr-caption">Technical evidence</div>
+            <h2 id="evidence">Data quality, made inspectable.</h2>
+          </div>
+          <div>
+            <p>Depending on the dataset, technical documentation may include:</p>
+            <ul className="sr-ev">{EVIDENCE.map(e => <li key={e}>{e}</li>)}</ul>
+          </div>
+        </div>
       </section>
 
       <section className="sr-w sr-why" style={{ borderTop: "1px solid #c9c1b0" }} aria-labelledby="why">
@@ -157,7 +183,7 @@ const Data = () => {
       <section id="request" aria-labelledby="req">
         <div className="sr-w">
           <div className="sr-caption" style={{ color: "#e5c486" }}>Discuss your data requirements</div>
-          <h2 id="req">Tell us what you need. We will reply with what is available, samples and next steps.</h2>
+          <h2 id="req">Tell us what you need. We will assess your requirements and respond with feasibility, available data sources and proposed next steps.</h2>
           <form onSubmit={submit}>
             {FIELDS.map(x => (
               <div key={x.id} className={x.type === "area" ? "full" : undefined}>
